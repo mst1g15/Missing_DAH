@@ -21,7 +21,7 @@ source("02_simulation_wrapper.R")
 source("00_initialise_synthetic_covariates.R")
 
 #load beta_parset, id.parset, id.modelpart--------------------------------------
-load("GitHub_Data/model_parts_GitHub.RData")
+load("model_parts_GitHub.RData")
 
 #parameter values---------------------------------------------------------------
 protocol=4
