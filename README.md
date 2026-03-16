@@ -30,5 +30,9 @@ The repository contains the following R scripts:
 
 - `03_run_sim_GitHub.R` demonstrates how to run the simulation on the HPC 
 
+# Results
+- `04_plot_results.R` provides code to produce results tables and plots.
+
+# Contact
 
 Please contact Mia.Tackney@mrc-bsu.cam.ac.uk for any queries/comments.
