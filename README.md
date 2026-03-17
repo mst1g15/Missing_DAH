@@ -33,7 +33,7 @@ The repository contains the following R scripts:
 - `03_run_sim_GitHub.R` demonstrates how to run the simulation on the HPC.
 
 # Results
-- the folder Results contains results for each simulation setting.
+- the `Results` folder contains results for each simulation setting.
   
 - `04_plot_results.R` provides code to produce results tables and plots.
 
