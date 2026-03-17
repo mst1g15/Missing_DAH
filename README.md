@@ -1,36 +1,40 @@
 # Handling Missing Data in the DAH outcome
 
-Welcome! This repository contains R scripts to run simulation studies to compare methods for handling missing data in the DAH outcome. 
+Welcome! This repository contains R scripts to run a simulation study to compare methods for handling missing data in the DAH outcome. 
 
 ## Preliminaries
 
 The covariate data used in the simulation study were from a subset of the NOTACS interim analysis and are not publicly available. 
 
-To facilitate reproducibility and code verification, code to generate a synthetic covariate dataset with identical structure is provided.
+To facilitate reproducibility and code verification, we have provided code to generate a synthetic covariate dataset with identical structure. Note that these covariates are generated independently, so may not be a realistic (provided simply to facilitate running/testing of code).
 
 ## Model by Yuan et al 
 
-We generate DAH90 outcomes given the covariates and treatment assignment via the model provided by Yuan et al. Objects required to run the model are contained in model_parts_GitHub.RData
+We generate DAH90 outcomes given covariates and treatment assignment via the model provided by Yuan et al. Objects required to run the model are contained in model_parts_GitHub.RData: 
+- `id.parset` and `id.modelpart` contain objects that describe the model; 
+- `beta_parset` contains model parameters (obtained via a model fitting procedure for the subset of the interim data);
 
 ## Code for simulation 
 
 The repository contains the following R scripts: 
 
-- `00_init.R` loads packages and settings.
+- `00_init.R` loads packages.
 
-- `01_initialise_synthetic_covariates.R` creates synthetic covariates to run the simulation
+- `01_initialise_synthetic_covariates.R` creates synthetic covariates to allow running/testing the code.
 
-- `01_DGM.R` contains a function for the data generating mechanism (creates complete datasets)
+- `01_DGM.R` contains a function for the data generating mechanism to create complete datasets.
 
-- `01_MGM.R` contains a function which induces missingness. 
+- `01_MGM.R` contains a function to induces missingness according to different missing data mechanisms. 
 
-- `01_MI_wrapper.R` contains functions which handles missingness with Multiple Imputation
+- `01_MI_wrapper.R` contains functions which handles missingness with Multiple Imputation via  `mice`. 
 
-- `02_simulation_wraooer.R` contains a function to run the simulatino study 
+- `02_simulation_wraooer.R` contains a function to run one repetition of the simulation study. 
 
-- `03_run_sim_GitHub.R` demonstrates how to run the simulation on the HPC 
+- `03_run_sim_GitHub.R` demonstrates how to run the simulation on the HPC.
 
 # Results
+- the folder Results contains results for each simulation setting.
+  
 - `04_plot_results.R` provides code to produce results tables and plots.
 
 # Contact
