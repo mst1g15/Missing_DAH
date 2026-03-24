@@ -8,7 +8,7 @@ The covariate data used in the simulation study were from a subset of the NOTACS
 
 To facilitate reproducibility and code verification, we have provided code to generate a synthetic covariate dataset with identical structure. Note that these covariates are generated independently, so may not be a realistic (provided simply to facilitate running/testing of code).
 
-## Model by Yuan et al 
+## Model by Yuan et al. 
 
 We generate DAH90 outcomes given covariates and treatment assignment via the model provided by Yuan et al. Objects required to run the model are contained in model_parts_GitHub.RData: 
 - `id.parset` and `id.modelpart` contain objects that describe the model; 
