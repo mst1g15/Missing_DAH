@@ -1,6 +1,9 @@
-#-------------------------------------------------------------------------------
-#This R script loads libraries and parameter settings for the Missing Composite Outcome Simulation 
-#-------------------------------------------------------------------------------
+# Project: NOTACS missing DAH90 project 
+# Script Purpose: This R script loads libraries for the simulation study 
+# Author: Mia Tackney 
+# Date: 29th November 2026
+# GitHub: https://github.com/mst1g15/Missing_DAH
+
 
 #load libraries ------------------------------
 library(tidyverse)
