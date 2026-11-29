@@ -9,7 +9,7 @@
 source("00_init.R")
 source("01_DGM.R")
 source("01_MGM.R")
-source("01_MI_wrapper.R")
+source("01_MI_wrapper_prob_index.R")
 source("01_impute_binomial.R")
 source("02_simulation_wrapper.R")
 
@@ -62,14 +62,9 @@ print(task_id)
 
 #run simulation for one setting------------------------------------------------
 result <-  run_sim(alphas=sim_table$miss_mech[task_id], betas=sim_table$betas[task_id], 
-                   aliveonly=FALSE, exact=FALSE, nsim, nsamp=1280, save_imp=FALSE)
+                   aliveonly=FALSE, exact=FALSE, nsim, nsamp=1280, save_imp=FALSE, test_death5 = FALSE)
 
 
 saveRDS(result, paste0("Output/result", task_id, ".RDS"))
-
-#only if save_imp==TRUE
-#saveRDS(result[[1]], paste0("Output/result", task_id, ".RDS"))
-#saveRDS(result[[2]], paste0("Output/result_imp", task_id, ".RDS"))
-
 
 
