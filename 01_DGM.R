@@ -1,7 +1,7 @@
 # Project: NOTACS missing DAH90 project 
 # Script Purpose: this R script contains functions to generate simulated DAH90 outcomes
 # Author: Mia Tackney 
-# Date: 2026-03-16
+# Date: 29th November 2026
 # GitHub: https://github.com/mst1g15/Missing_DAH
 
 
@@ -21,7 +21,8 @@
 
 #main function------------------------------------------------------------------
 #this is adapted from Letao Yuan's code
-simdah.fun = function(protocol=4, u=90, n.patient, id.modelpart, X_parset, beta_parset, boot=TRUE, full=FALSE, alive_only=TRUE){
+simdah.fun = function(protocol=4, u=90, n.patient, id.modelpart, X_parset, beta_parset, 
+                      boot=TRUE, full=FALSE, alive_only=TRUE, test_death5=FALSE){
   #protocol: number of mandatory days in hospital post-survery (4 in NOTACS)
   #u: length of follow-up period (90 in NOTACS)
   #n.patient: number of patients to be simulated
@@ -33,6 +34,8 @@ simdah.fun = function(protocol=4, u=90, n.patient, id.modelpart, X_parset, beta_
   #      set to TRUE to return DAH90 only.
   #alive_only: set to TRUE if there are no deaths in the generated outcomes
   #            set to FALSE to allow deaths in generated outcomes
+  #test_death5:set to TRUE for 5% of population to be deaths
+  #            set to FALSE for 2% of population to be deaths. 
 
   ids_alive <- id.patient[id.patient$alive==TRUE,]
   
@@ -46,7 +49,7 @@ simdah.fun = function(protocol=4, u=90, n.patient, id.modelpart, X_parset, beta_
     n_st <- sum( tmt_assignment=="Standard")
     n_hfno <- sum( tmt_assignment=="HFNO")
     
-    #select ids at random from those assigned to Standard/HFNO in the subset of interum 
+    #select ids at random from those assigned to Standard/HFNO in the subset of interim 
     new_ids_st=sample(ids_alive$id[ids_alive$condition_itt=="Standard"], n_st, replace=TRUE)
     new_ids_hfno=sample(ids_alive$id[ids_alive$condition_itt=="HFNO"], n_hfno, replace=TRUE)
     new_ids = c(new_ids_st, new_ids_hfno)
@@ -83,6 +86,12 @@ simdah.fun = function(protocol=4, u=90, n.patient, id.modelpart, X_parset, beta_
   
   runif_modelpart = lapply(.list(id.modelpart),function(x,n){runif(n)},n=n.patient)
   # death 
+  
+  #purely to test impact of an increased proportion of deaths (from 2% to 5%)
+  if (test_death5==TRUE){
+    beta_parset$death_mu[1] <- -3.64774
+  }
+  
   death = runif_modelpart[["death"]] < .expit(X_parset_new[["death_mu"]]%*%beta_parset[["death_mu"]])
   # y0star and y0
   y0star = qZIPIG(runif_modelpart[["y0star"]], 
