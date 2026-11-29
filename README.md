@@ -24,16 +24,16 @@ The repository contains the following R scripts:
 
 - `01_DGM.R` contains a function for the data generating mechanism to create complete datasets.
 
-- `01_MGM.R` contains a function to induces missingness according to different missing data mechanisms. 
+- `01_MGM.R` contains a function to induces missingness according to different missing data mechanisms.
 
-- `01_MI_wrapper.R` contains functions which handles missingness with Multiple Imputation via  `mice`. 
+- `01_MI_wrapper_prob_index.R` contains functions to conduct Multiple Imputation with the Probability Index as the estimand.
 
-- `02_simulation_wraooer.R` contains a function to run one repetition of the simulation study. 
+- `02_simulation_wrapper.R` contains a function to run one repetition of the simulation study. 
 
 - `03_run_sim_GitHub.R` demonstrates how to run the simulation on the HPC.
 
 # Results
-- the `Results` folder contains results for each simulation setting.
+- Result file from the simulations are too large to upload but can be provided upon request.
   
 - `04_plot_results.R` provides code to produce results tables and plots.
 
